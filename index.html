@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BrawlStars FanSite — неофициальный фан-сайт</title>
+  <meta name="description" content="Неофициальный фан-сайт про Brawl Stars: бойцы, режимы, гайды и новости." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#121a33;
+      --panel2:#0f1730;
+      --text:#eaf0ff;
+      --muted:#b6c2ff;
+      --accent:#7c5cff;
+      --accent2:#2ee9a6;
+      --danger:#ff4d6d;
+      --border:rgba(255,255,255,.08);
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    [data-theme="light"]{
+      --bg:#f6f8ff;
+      --panel:#ffffff;
+      --panel2:#f1f4ff;
+      --text:#111a2e;
+      --muted:#41507a;
+      --border:rgba(10,20,40,.12);
+      --shadow: 0 12px 30px rgba(12,20,40,.10);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background: radial-gradient(1200px 700px at 20% -10%, rgba(124,92,255,.35), transparent 55%),
+                  radial-gradient(900px 600px at 90% 10%, rgba(46,233,166,.18), transparent 60%),
+                  radial-gradient(900px 700px at 40% 120%, rgba(255,77,109,.12), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    button,input{ font:inherit; color:inherit; }
+
+    /* Layout */
+    .wrap{ max-width:1100px; margin:0 auto; padding:20px; }
+    header{
+      position:sticky; top:0; z-index:30;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,0));
+    }
+    [data-theme="light"] header{
+      background: linear-gradient(to bottom, rgba(246,248,255,.85), rgba(246,248,255,0));
+    }
+
+    .topbar{
+      display:flex; align-items:center; gap:14px;
+      padding:14px 0;
+    }
+    .logo{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+    [data-theme="light"] .logo{ background: rgba(10,20,40,.04); }
+    .badge{
+      width:34px; height:34px; border-radius:12px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 24px rgba(124,92,255,.25);
+      font-weight:800;
+    }
+    .brand h1{ font-size:14px; margin:0; letter-spacing:.2px; }
+    .brand p{ margin:0; font-size:12px; color:var(--muted); }
+
+    nav{
+      margin-left:auto;
+      display:flex; gap:8px; flex-wrap:wrap;
+      align-items:center;
+    }
+    .navbtn{
+      padding:10px 12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      border-radius:999px;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease;
+    }
+    [data-theme="light"] .navbtn{ background: rgba(10,20,40,.04); }
+    .navbtn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.08); }
+    [data-theme="light"] .navbtn:hover{ background: rgba(10,20,40,.07); }
+
+    .hero{
+      margin-top:14px;
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      overflow:hidden;
+      background: linear-gradient(135deg, rgba(124,92,255,.18), rgba(46,233,166,.10));
+      box-shadow: var(--shadow);
+    }
+    .hero-inner{
+      padding:22px;
+      display:grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap:16px;
+      align-items:center;
+    }
+    .hero h2{ margin:0 0 8px; font-size:28px; letter-spacing:.2px; }
+    .hero p{ margin:0 0 14px; color:var(--muted); line-height:1.5; }
+    .cta-row{ display:flex; gap:10px; flex-wrap:wrap; }
+    .cta{
+      padding:12px 14px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .cta.primary{
+      background: linear-gradient(135deg, var(--accent), #4b7bff);
+      border-color: transparent;
+      font-weight:700;
+    }
+    .cta:hover{ transform: translateY(-1px); background: rgba(255,255,255,.10); }
+    .cta.primary:hover{ background: linear-gradient(135deg, #6b54ff, #3e7bff); }
+
+    .hero-card{
+      padding:14px;
+      border-radius: 16px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.18);
+    }
+    [data-theme="light"] .hero-card{ background: rgba(10,20,40,.04); }
+    .stats{ display:grid; gap:10px; }
+    .stat{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:10px 12px; border-radius: 14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+    }
+    [data-theme="light"] .stat{ background: rgba(10,20,40,.03); }
+    .stat b{ font-size:13px; }
+    .stat span{ color:var(--muted); font-size:13px; }
+
+    main{ padding:18px 0 42px; }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      margin-top:14px;
+    }
+    .panel{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    [data-theme="light"] .panel{ background: rgba(255,255,255,.9); }
+    .panel-head{
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+      padding:14px 14px 10px;
+      border-bottom:1px solid var(--border);
+      background: rgba(0,0,0,.10);
+    }
+    [data-theme="light"] .panel-head{ background: rgba(10,20,40,.03); }
+    .panel-title{
+      display:flex; flex-direction:column; gap:2px;
+    }
+    .panel-title h3{ margin:0; font-size:15px; }
+    .panel-title p{ margin:0; font-size:12px; color:var(--muted); }
+
+    .tools{ display:flex; gap:8px; align-items:center; }
+    .search{
+      width:min(320px, 48vw);
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      outline:none;
+    }
+    [data-theme="light"] .search{ background: rgba(10,20,40,.03); }
+    .chip{
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      cursor:pointer;
+      user-select:none;
+    }
+    [data-theme="light"] .chip{ background: rgba(10,20,40,.03); }
+    .chip.active{
+      border-color: transparent;
+      background: linear-gradient(135deg, rgba(124,92,255,.75), rgba(46,233,166,.40));
+      font-weight:700;
+    }
+
+    .cards{
+      padding:14px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    .card{
+      border:1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(0,0,0,.10);
+      overflow:hidden;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease;
+      position:relative;
+    }
+    [data-theme="light"] .card{ background: rgba(10,20,40,.03); }
+    .card:hover{ transform: translateY(-2px); background: rgba(255,255,255,.08); }
+
+    .card-top{
+      padding:12px 12px 8px;
+      display:flex; justify-content:space-between; gap:10px;
+      align-items:flex-start;
+    }
+    .name{
+      display:flex; flex-direction:column; gap:3px;
+      min-width:0;
+    }
+    .name b{ font-size:14px; }
+    .name span{ font-size:12px; color:var(--muted); }
+    .tag{
+      font-size:11px;
+      padding:6px 8px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      white-space:nowrap;
+    }
+    .card-mid{ padding:0 12px 12px; }
+    .bar{
+      height:8px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      overflow:hidden;
+      border:1px solid var(--border);
+    }
+    .fill{ height:100%; width:50%; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+    .card-bottom{
+      padding:10px 12px;
+      border-top:1px solid var(--border);
+      display:flex; justify-content:space-between; align-items:center;
+      color:var(--muted);
+      font-size:12px;
+      background: rgba(0,0,0,.08);
+    }
+    [data-theme="light"] .card-bottom{ background: rgba(10,20,40,.02); }
+    .like{
+      display:flex; align-items:center; gap:6px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .like svg{ width:16px; height:16px; }
+    .like.liked{ color: var(--danger); }
+
+    .list{
+      padding:14px;
+      display:grid;
+      gap:10px;
+    }
+    .item{
+      padding:12px;
+      border:1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(0,0,0,.10);
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    [data-theme="light"] .item{ background: rgba(10,20,40,.03); }
+    .dot{
+      width:10px; height:10px; border-radius:999px; margin-top:5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      flex: 0 0 auto;
+    }
+    .item b{ display:block; margin-bottom:2px; }
+    .item p{ margin:0; color:var(--muted); font-size:13px; line-height:1.45; }
+
+    footer{
+      margin-top:18px;
+      padding:16px 0 6px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+      opacity:.9;
+    }
+    .disclaimer{
+      max-width:860px;
+      margin:0 auto;
+      padding:10px 12px;
+      border:1px dashed var(--border);
+      border-radius: 14px;
+      background: rgba(0,0,0,.08);
+    }
+    [data-theme="light"] .disclaimer{ background: rgba(10,20,40,.03); }
+
+    /* Modal */
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      place-items:center;
+      background: rgba(0,0,0,.55);
+      z-index:60;
+      padding:18px;
+    }
+    .modal.open{ display:grid; }
+    .modal-card{
+      width:min(720px, 100%);
+      border-radius: 18px;
+      border:1px solid var(--border);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modal-head{
+      padding:14px;
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:1px solid var(--border);
+      background: var(--panel2);
+    }
+    .modal-head b{ font-size:15px; }
+    .x{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      width:36px; height:36px;
+      border-radius: 12px;
+      cursor:pointer;
+    }
+    .modal-body{ padding:14px; display:grid; gap:10px; }
+    .kv{
+      display:grid; grid-template-columns: 120px 1fr;
+      gap:8px; align-items:center;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,.04);
+    }
+    [data-theme="light"] .kv{ background: rgba(10,20,40,.03); }
+    .kv span{ color:var(--muted); font-size:13px; }
+
+    @media (max-width: 920px){
+      .hero-inner{ grid-template-columns:1fr; }
+      .grid{ grid-template-columns:1fr; }
+      .cards{ grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px){
+      .cards{ grid-template-columns:1fr; }
+      .search{ width:100%; }
+      .panel-head{ flex-direction:column; align-items:stretch; gap:10px; }
+      .tools{ flex-wrap:wrap; }
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <a class="logo" href="#top" aria-label="BrawlStars FanSite">
+          <div class="badge">BS</div>
+          <div class="brand">
+            <h1>BrawlStars FanSite</h1>
+            <p>неофициальный фан-сайт</p>
+          </div>
+        </a>
+
+        <nav>
+          <button class="navbtn" data-scroll="#fighters">Бойцы</button>
+          <button class="navbtn" data-scroll="#modes">Режимы</button>
+          <button class="navbtn" data-scroll="#guides">Гайды</button>
+          <button class="navbtn" id="themeBtn" title="Сменить тему">🌗 Тема</button>
+        </nav>
+      </div>
+
+      <section class="hero" id="top">
+        <div class="hero-inner">
+          <div>
+            <h2>Твой фан-уголок по Brawl Stars</h2>
+            <p>
+              Здесь можно быстро посмотреть бойцов, идеи для пиков и мини-гайды.
+              Всё это — фан-проект, не официальный сайт.
+            </p>
+            <div class="cta-row">
+              <button class="cta primary" data-scroll="#fighters">Открыть бойцов</button>
+              <button class="cta" id="randomBtn">Случайный боец</button>
+              <button class="cta" id="shareBtn">Скопировать ссылку</button>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="stats">
+              <div class="stat"><b>Бойцов в базе</b><span id="countFighters">—</span></div>
+              <div class="stat"><b>Любимчики (лайки)</b><span id="totalLikes">—</span></div>
+              <div class="stat"><b>Версия сайта</b><span>v1.0</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <!-- Fighters -->
+      <div class="panel" id="fighters">
+        <div class="panel-head">
+          <div class="panel-title">
+            <h3>Бойцы</h3>
+            <p>поиск + фильтр по классу</p>
+          </div>
+          <div class="tools">
+            <input class="search" id="search" placeholder="Поиск: Шелли, Кольт, Спайк..." />
+            <div class="chip active" data-filter="all">Все</div>
+            <div class="chip" data-filter="damage">Дэмэдж</div>
+            <div class="chip" data-filter="tank">Танк</div>
+            <div class="chip" data-filter="support">Саппорт</div>
+          </div>
+        </div>
+        <div class="cards" id="cards"></div>
+      </div>
+
+      <!-- Right column: modes + guides -->
+      <div class="panel">
+        <div class="panel-head" id="modes">
+          <div class="panel-title">
+            <h3>Режимы</h3>
+            <p>что пикать и как играть</p>
+          </div>
+          <button class="navbtn" id="addModeBtn">+ Добавить идею</button>
+        </div>
+        <div class="list" id="modesList"></div>
+
+        <div class="panel-head" id="guides">
+          <div class="panel-title">
+            <h3>Мини-гайды</h3>
+            <p>коротко и по делу</p>
+          </div>
+          <button class="navbtn" id="copyGuideBtn">Скопировать гайд</button>
+        </div>
+        <div class="list" id="guidesList"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="disclaimer">
+        Этот сайт — фан-проект. Brawl Stars и связанные материалы принадлежат их правообладателям (Supercell).
+      </div>
+      <div style="margin-top:10px;">Сделано для фана ✨</div>
+    </footer>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <b id="modalTitle">Боец</b>
+        <button class="x" id="closeModal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ======= DATA (можешь расширять список) =======
+    const fighters = [
+      { id:"shelly", name:"Шелли", role:"damage", rarity:"Редкая", range:55, hp:60, tips:"Супер — для добивания вблизи. Старайся играть от укрытий." },
+      { id:"colt", name:"Кольт", role:"damage", rarity:"Редкая", range:85, hp:45, tips:"Стреляй очередями по линиям. Супер ломает стены — открывай зоны." },
+      { id:"bull", name:"Булл", role:"tank", rarity:"Редкая", range:35, hp:85, tips:"Играй от кустов. Супер — вход/выход из файта, не влетай в 3х." },
+      { id:"poco", name:"Поко", role:"support", rarity:"Редкая", range:65, hp:55, tips:"Держись рядом с тиммейтами. Супер прожимай, когда двоих можно отхилить." },
+      { id:"rosa", name:"Роза", role:"tank", rarity:"Сверхредкая", range:30, hp:90, tips:"Супер даёт танк-режим — прожимай перед входом в зону." },
+      { id:"spike", name:"Спайк", role:"damage", rarity:"Легендарная", range:75, hp:40, tips:"Не стой на месте. Супер замедляет — отлично для контроля проходов." },
+      { id:"pam", name:"Пэм", role:"support", rarity:"Эпическая", range:70, hp:70, tips:"Турель ставь за укрытие. Контроль дистанции важнее, чем погоня." },
+      { id:"frank", name:"Фрэнк", role:"tank", rarity:"Эпическая", range:35, hp:100, tips:"Не заряжай удар в открытом месте. Ищи момент, когда враги без эскейпов." },
+      { id:"gene", name:"Джин", role:"support", rarity:"Мифическая", range:80, hp:55, tips:"Хук — это решающий момент. Лучше один точный, чем пять рандомных." }
+    ];
+
+    const modes = [
+      { title:"Захват кристаллов", text:"Контроль центра важнее киллов. Держи позицию и не жадничай." },
+      { title:"Броулбол", text:"Разрушай стенки для прострела. Пасуй чаще — это реально имба." },
+      { title:"Награда за поимку", text:"Не отдавай звёзды: если хп мало — отступи, не героись." },
+      { title:"Горячая зона", text:"Лучше 2 бойца на точке + 1 зонит, чем все бегают по карте." }
+    ];
+
+    const guides = [
+      { title:"Как апать ранг", text:"Играй 3–5 матчей и делай паузу. На тильте — минус трофеи." },
+      { title:"Кого пикать в соло", text:"Бери мобильных/выживаемых: контроль + эскейп решают." },
+      { title:"Как меньше проигрывать", text:"Смотри на таймер и цель режима. Киллы — не всегда победа." }
+    ];
+
+    // ======= STATE =======
+    const state = {
+      filter: "all",
+      query: "",
+      likes: loadLikes()
+    };
+
+    // ======= ELEMENTS =======
+    const cardsEl = document.getElementById("cards");
+    const searchEl = document.getElementById("search");
+    const chips = Array.from(document.querySelectorAll(".chip"));
+    const themeBtn = document.getElementById("themeBtn");
+    const randomBtn = document.getElementById("randomBtn");
+    const shareBtn = document.getElementById("shareBtn");
+
+    const modesList = document.getElementById("modesList");
+    const guidesList = document.getElementById("guidesList");
+    const addModeBtn = document.getElementById("addModeBtn");
+    const copyGuideBtn = document.getElementById("copyGuideBtn");
+
+    const countFighters = document.getElementById("countFighters");
+    const totalLikes = document.getElementById("totalLikes");
+
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModal = document.getElementById("closeModal");
+
+    // ======= INIT =======
+    countFighters.textContent = fighters.length;
+
+    renderModes();
+    renderGuides();
+    render();
+
+    // ======= NAV SCROLL =======
+    document.querySelectorAll("[data-scroll]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const target = document.querySelector(btn.dataset.scroll);
+        if(target) target.scrollIntoView({ behavior:"smooth", block:"start" });
+      });
+    });
+
+    // ======= FILTERS =======
+    chips.forEach(chip=>{
+      chip.addEventListener("click", ()=>{
+        chips.forEach(c=>c.classList.remove("active"));
+        chip.classList.add("active");
+        state.filter = chip.dataset.filter;
+        render();
+      });
+    });
+
+    // ======= SEARCH =======
+    searchEl.addEventListener("input", (e)=>{
+      state.query = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    // ======= THEME =======
+    themeBtn.addEventListener("click", ()=>{
+      const root = document.body;
+      root.dataset.theme = (root.dataset.theme === "dark") ? "light" : "dark";
+      themeBtn.textContent = (root.dataset.theme === "dark") ? "🌗 Тема" : "☀️ Тема";
+    });
+
+    // ======= RANDOM =======
+    randomBtn.addEventListener("click", ()=>{
+      const pool = getFiltered();
+      const pick = pool[Math.floor(Math.random()*pool.length)] || fighters[0];
+      openModal(pick);
+    });
+
+    // ======= SHARE =======
+    shareBtn.addEventListener("click", async ()=>{
+      try{
+        await navigator.clipboard.writeText(location.href);
+        toast("Ссылка скопирована ✅");
+      }catch{
+        toast("Не смог скопировать 😅 (попробуй вручную)");
+      }
+    });
+
+    // ======= MODES ADD =======
+    addModeBtn.addEventListener("click", ()=>{
+      const title = prompt("Название режима/идеи:");
+      if(!title) return;
+      const text = prompt("Короткая подсказка (1–2 предложения):") || "Без текста, но идея есть 😎";
+      modes.unshift({ title, text });
+      renderModes();
+      toast("Добавлено ✨");
+    });
+
+    // ======= COPY GUIDE =======
+    copyGuideBtn.addEventListener("click", async ()=>{
+      const g = guides[Math.floor(Math.random()*guides.length)];
+      const txt = `Мини-гайд: ${g.title}\n${g.text}`;
+      try{
+        await navigator.clipboard.writeText(txt);
+        toast("Гайд скопирован ✅");
+      }catch{
+        toast("Не смог скопировать 😅");
+      }
+    });
+
+    // ======= MODAL =======
+    closeModal.addEventListener("click", close);
+    modal.addEventListener("click", (e)=>{ if(e.target === modal) close(); });
+    window.addEventListener("keydown", (e)=>{ if(e.key === "Escape") close(); });
+
+    function openModal(f){
+      modalTitle.textContent = f.name;
+      modalBody.innerHTML = `
+        <div class="kv"><b>Класс</b><span>${roleName(f.role)}</span></div>
+        <div class="kv"><b>Редкость</b><span>${escapeHtml(f.rarity)}</span></div>
+        <div class="kv"><b>Дальность</b><span>${f.range}/100</span></div>
+        <div class="kv"><b>HP</b><span>${f.hp}/100</span></div>
+        <div class="kv"><b>Совет</b><span>${escapeHtml(f.tips)}</span></div>
+      `;
+      modal.classList.add("open");
+    }
+    function close(){ modal.classList.remove("open"); }
+
+    // ======= RENDER =======
+    function getFiltered(){
+      return fighters.filter(f=>{
+        const okFilter = (state.filter === "all") || (f.role === state.filter);
+        const q = state.query;
+        const okQuery = !q || f.name.toLowerCase().includes(q) || f.rarity.toLowerCase().includes(q);
+        return okFilter && okQuery;
+      });
+    }
+
+    function render(){
+      const list = getFiltered();
+      cardsEl.innerHTML = list.map(f => cardHtml(f)).join("");
+      totalLikes.textContent = Object.values(state.likes).reduce((a,b)=>a+b,0);
+
+      // card handlers
+      list.forEach(f=>{
+        const el = document.getElementById("card_"+f.id);
+        const like = document.getElementById("like_"+f.id);
+
+        el.addEventListener("click", (e)=>{
+          // не открывать модалку, если клик по лайку
+          if(e.target.closest(".like")) return;
+          openModal(f);
+        });
+
+        like.addEventListener("click", (e)=>{
+          e.stopPropagation();
+          toggleLike(f.id);
+          render(); // перерендерим чтобы обновить счётчики/иконки
+        });
+      });
+    }
+
+    function cardHtml(f){
+      const liked = (state.likes[f.id] || 0) > 0;
+      const likeCount = state.likes[f.id] || 0;
+      const power = clamp(Math.round((f.range*0.55 + f.hp*0.45)), 15, 98);
+
+      return `
+        <div class="card" id="card_${f.id}" title="Нажми для подробностей">
+          <div class="card-top">
+            <div class="name">
+              <b>${escapeHtml(f.name)}</b>
+              <span>${roleName(f.role)} • ${escapeHtml(f.rarity)}</span>
+            </div>
+            <div class="tag">Power ${power}</div>
+          </div>
+
+          <div class="card-mid">
+            <div class="bar"><div class="fill" style="width:${power}%"></div></div>
+          </div>
+
+          <div class="card-bottom">
+            <span>Дальность: ${f.range}/100 • HP: ${f.hp}/100</span>
+            <span class="like ${liked ? "liked" : ""}" id="like_${f.id}" aria-label="Лайк">
+              ${heartSvg()}
+              <b>${likeCount}</b>
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderModes(){
+      modesList.innerHTML = modes.map(m=>`
+        <div class="item">
+          <div class="dot"></div>
+          <div>
+            <b>${escapeHtml(m.title)}</b>
+            <p>${escapeHtml(m.text)}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderGuides(){
+      guidesList.innerHTML = guides.map(g=>`
+        <div class="item">
+          <div class="dot"></div>
+          <div>
+            <b>${escapeHtml(g.title)}</b>
+            <p>${escapeHtml(g.text)}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ======= LIKES STORAGE =======
+    function loadLikes(){
+      try{
+        return JSON.parse(localStorage.getItem("bs_fansite_likes") || "{}");
+      }catch{
+        return {};
+      }
+    }
+    function saveLikes(){
+      localStorage.setItem("bs_fansite_likes", JSON.stringify(state.likes));
+    }
+    function toggleLike(id){
+      state.likes[id] = (state.likes[id] || 0) ? 0 : 1; // лайк/анлайк
+      saveLikes();
+    }
+
+    // ======= UTILS =======
+    function roleName(role){
+      if(role==="damage") return "Урон";
+      if(role==="tank") return "Танк";
+      if(role==="support") return "Поддержка";
+      return "Другое";
+    }
+    function clamp(n,min,max){ return Math.max(min, Math.min(max,n)); }
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+    function heartSvg(){
+      return `
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21s-7.2-4.35-9.6-9C.84 9.09 2.1 6 5.7 6c2 0 3.4 1.2 4.3 2.4C10.9 7.2 12.3 6 14.3 6c3.6 0 4.86 3.09 3.3 6-2.4 4.65-9.6 9-9.6 9z"/>
+        </svg>
+      `;
+    }
+
+    // Мини-тост без библиотек
+    let toastTimer = null;
+    function toast(text){
+      let t = document.getElementById("toast");
+      if(!t){
+        t = document.createElement("div");
+        t.id = "toast";
+        t.style.position = "fixed";
+        t.style.left = "50%";
+        t.style.bottom = "20px";
+        t.style.transform = "translateX(-50%)";
+        t.style.padding = "10px 12px";
+        t.style.borderRadius = "14px";
+        t.style.border = "1px solid var(--border)";
+        t.style.background = "rgba(0,0,0,.55)";
+        t.style.backdropFilter = "blur(10px)";
+        t.style.boxShadow = "var(--shadow)";
+        t.style.zIndex = "80";
+        t.style.fontSize = "13px";
+        document.body.appendChild(t);
+      }
+      t.textContent = text;
+      t.style.opacity = "1";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>{ t.style.opacity="0"; }, 1400);
+    }
+  </script>
+</body>
+</html>
